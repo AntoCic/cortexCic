@@ -22,11 +22,11 @@ test('toToolResult falls back to a generic message when body has no error field'
   assert.equal(result.content[0].text, 'Request failed with status 500');
 });
 
-test('buildTools exposes exactly the 4 expected tools', () => {
+test('buildTools exposes exactly the 5 expected tools', () => {
   const tools = buildTools({ apiKey: 'key-123', functionsBaseUrl: 'https://example.com' });
   assert.deepEqual(
     tools.map((t) => t.name),
-    ['get_recent_logs', 'create_task', 'list_tasks', 'update_task_status'],
+    ['get_recent_logs', 'send_log', 'create_task', 'list_tasks', 'update_task_status'],
   );
 });
 

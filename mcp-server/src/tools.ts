@@ -56,6 +56,26 @@ export function buildTools(config: CortexConfig): ToolDefinition[] {
       },
     },
     {
+      name: 'send_log',
+      description:
+        'Scrive un log nel progetto Cortex configurato (notifica ai membri). Usalo quando l\'utente vuole registrare un evento, un errore, un deploy o un esito.',
+      inputSchema: {
+        type: z.enum(LOG_TYPES).describe('Tipo di log'),
+        message: z.string().min(1).describe('Testo del log'),
+        payload: z.record(z.unknown()).optional().describe('Dati JSON aggiuntivi'),
+        showPush: z.boolean().optional().describe('Invia anche notifica push (default false)'),
+      },
+      handler: async (args) => {
+        const response = await callCortexFunction(
+          config.functionsBaseUrl,
+          config.apiKey,
+          'notify',
+          args,
+        );
+        return toToolResult(response);
+      },
+    },
+    {
       name: 'create_task',
       description:
         'Crea un task nel progetto Cortex (titolo, descrizione, stato). Usalo quando l\'utente vuole aggiungere un task, todo, o elemento al progetto Cortex.',
